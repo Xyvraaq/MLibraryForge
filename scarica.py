@@ -41,8 +41,6 @@ VERSION_PHRASES = (
     "acoustic",
     "live",
     "remaster",
-    "topic",
-    "vevo",
 )
 
 # Parole tipiche dei risultati non musicali che causavano falsi positivi.
@@ -131,8 +129,6 @@ def has_junk(text: str) -> bool:
 def search_youtube(query: str) -> list[dict]:
     command = [
         "yt-dlp",
-        "--extractor-args",
-        "youtube:player_client=android",
         f"ytsearch{RESULTS}:{query}",
         "--flat-playlist",
         "--dump-single-json",
@@ -371,8 +367,6 @@ def download(url: str, filename: Path, artist: str, track: str) -> bool:
 
     command = [
         "yt-dlp",
-        "--extractor-args",
-        "youtube:player_client=android",
         url,
         "-f",
         "bestaudio/best",
